@@ -1,0 +1,50 @@
+#include <iostream>
+#include <fstream>
+#include <Eigen/Dense>
+#include <string>
+using Eigen::MatrixXcd ;
+using Eigen::VectorXcd ;
+
+ 
+/* Forcer pour avoir l' UTF-8
+  C-x RET f utf-8 RETT
+C-x C-s
+*/
+
+
+/*
+En implémentant (1), écrire une fonction
+(val,vec) = maxeig(A, tolerance=1e-8, maxiter=1000, verbose=False)
+qui retourne le couple valeur propre / vecteur propre qu’on a considéré. La tolérance
+correpond à l’erreur qu’on se permet sur la quantité */
+
+
+std::pair<std::complex<double>,VectorXcd>  maxeig(MatrixXcd A,const double  tolerance=1e-8, const int maxiter=10,const bool verbose=False)
+
+{
+
+  int n;
+  n=A.rows();
+  std::pair<std::complex<double>,VectorXcd> res;
+
+  std::complex a(1,1);
+
+  res.first=a;
+  res.second=VectorXd::Random(n);
+
+  return res;
+}
+
+
+int main()
+
+{
+
+  int n=3;
+  MatrixXcd A =MatrixXcd::Random(n,n);
+
+  std::pair<std::complex<double>,VectorXcd>  res;
+  res=maxeig( A);
+
+  return 0;
+}
